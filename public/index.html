@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página con estilos</title>
+    <!--Anda a pedirle el archivo /style.css al servidor Express-->
+    <link rel="stylesheet" href="/styles.css" />
+    <!-- Entonces el navegador hace una solicitud GET a /style.css, y el servidor Express responde 
+    con el archivo CSS que se encuentra en la carpeta public, definido en app.get("/styles.css", (req, res)...) -->
+  </head>
+  <body>
+    <h1>Mi página con CSS externo</h1>
+    <p>Este diseño está aplicado desde un archivo CSS servido por Express.</p>
+  </body>
+</html>
