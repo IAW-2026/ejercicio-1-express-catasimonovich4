@@ -94,6 +94,17 @@ a:hover {
   background-color: #1d4ed8;
 }
 
+.lista-mensajes {
+  margin: 20px 0;
+  padding-left: 20px;
+  text-align: left;
+  color: #1f2937;
+}
+
+.lista-mensajes li {
+  margin-bottom: 8px;
+}
+
 @media (max-width: 640px) {
   body {
     padding: 14px;

@@ -5,6 +5,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 let contadorVisitas = 0;
+let mensajesGuardados = [];
 
 app
   .use(express.json())
@@ -26,6 +27,7 @@ app
         <p>Esta página fue visitada ${contadorVisitas} veces desde que se inició el servidor.</p>
         <a href="/contacto">Ir a contacto</a>
         <a href="/encuesta">Ir a encuesta</a>
+        <a href="/mensajes">Ir a mensajes</a>
       </div>
     </body>
     </html>
@@ -39,6 +41,9 @@ app
   })
   .get("/encuesta", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "encuesta.html"));
+  })
+  .get("/mensajes", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "mensajes.html"));
   })
   .post("/contacto", (req, res) => {
     const { nombre, mensaje } = req.body;
@@ -80,6 +85,35 @@ app
         <h1>Gracias por responder</h1>
         <p>Tu lenguaje favorito seleccionado fue: <strong>${lenguaje}</strong></p>
         <a href="/encuesta">Responder de nuevo</a>
+      </div>
+    </body>
+    </html>
+  `);
+  })
+  .post("/mensajes", (req, res) => {
+    const { mensaje } = req.body;
+
+    mensajesGuardados.push(mensaje);
+
+    const listaMensajes = mensajesGuardados
+      .map((mensajeActual, indice) => `<li>${mensajeActual}</li>`)
+      .join("");
+
+    res.send(`
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Mensajes guardados</title>
+      <link rel="stylesheet" href="/styles.css">
+    </head>
+    <body>
+      <div class="container">
+        <h1>Mensajes acumulados</h1>
+        <p>Tu mensaje se guardo correctamente.</p>
+        <ul class="lista-mensajes">${listaMensajes}</ul>
+        <a href="/mensajes">Enviar otro mensaje</a>
       </div>
     </body>
     </html>
