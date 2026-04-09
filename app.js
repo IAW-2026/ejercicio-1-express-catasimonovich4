@@ -1,6 +1,5 @@
 const express = require("express");
 const path = require("path");
-const fs = require("fs");
 const app = express();
 
 const PORT = process.env.PORT || 3000;
@@ -17,12 +16,17 @@ app
     <html lang="es">
     <head>
       <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Contador de visitas</title>
       <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
-      <h1>Página principal</h1>
-      <p>Esta página fue visitada ${contadorVisitas} veces desde que se inició el servidor.</p>
+      <div class="container">
+        <h1>Página principal</h1>
+        <p>Esta página fue visitada ${contadorVisitas} veces desde que se inició el servidor.</p>
+        <a href="/contacto">Ir a contacto</a>
+        <a href="/encuesta">Ir a encuesta</a>
+      </div>
     </body>
     </html>
   `);
@@ -32,6 +36,9 @@ app
   })
   .get("/contacto", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "contacto.html"));
+  })
+  .get("/encuesta", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "encuesta.html"));
   })
   .post("/contacto", (req, res) => {
     const { nombre, mensaje } = req.body;
@@ -51,6 +58,28 @@ app
         <p><strong>Nombre:</strong> ${nombre}</p>
         <p><strong>Mensaje:</strong> ${mensaje}</p>
         <a href="/contacto">Volver al formulario</a>
+      </div>
+    </body>
+    </html>
+  `);
+  })
+  .post("/encuesta", (req, res) => {
+    const { lenguaje } = req.body;
+
+    res.send(`
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Resultado de encuesta</title>
+      <link rel="stylesheet" href="/styles.css">
+    </head>
+    <body>
+      <div class="container">
+        <h1>Gracias por responder</h1>
+        <p>Tu lenguaje favorito seleccionado fue: <strong>${lenguaje}</strong></p>
+        <a href="/encuesta">Responder de nuevo</a>
       </div>
     </body>
     </html>

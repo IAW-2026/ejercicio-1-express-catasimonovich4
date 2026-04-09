@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Encuesta simple</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Encuesta simple</h1>
+      <p>¿Cual es tu lenguaje de programacion favorito?</p>
+
+      <form action="/encuesta" method="POST">
+        <label for="lenguaje">Elegi una opcion:</label>
+        <select id="lenguaje" name="lenguaje" required>
+          <option value="" disabled selected>Selecciona un lenguaje</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="Python">Python</option>
+          <option value="Java">Java</option>
+          <option value="C#">C#</option>
+          <option value="Otro">Otro</option>
+        </select>
+
+        <button type="submit">Enviar respuesta</button>
+      </form>
+
+      <a href="/">Volver al inicio</a>
+    </div>
+  </body>
+</html>
