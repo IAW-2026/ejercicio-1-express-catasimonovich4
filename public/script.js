@@ -1,14 +1,25 @@
-const boton = document.getElementById("boton-frase");
-const resultado = document.getElementById("resultado");
+const formulario = document.getElementById("formulario");
+const respuesta = document.getElementById("respuesta");
 
-boton.addEventListener("click", () => {
-  fetch("/frase")
-    .then((response) => response.json())
+// Escuchar el evento de envío del formulario
+formulario.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const nombre = document.getElementById("nombre").value;
+
+  fetch("/saludo", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ nombre }),
+  })
+    .then((res) => res.json())
     .then((data) => {
-      resultado.textContent = data.frase;
+      respuesta.textContent = data.mensaje;
     })
     .catch((error) => {
       console.error("Error:", error);
-      resultado.textContent = "No se pudo obtener la frase.";
+      respuesta.textContent = "Ocurrió un error.";
     });
 });
