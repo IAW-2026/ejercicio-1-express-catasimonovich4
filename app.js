@@ -11,13 +11,20 @@ app
   .get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"));
   })
-  // Ruta API para recibir datos del formulario
-  .post("/api/contacto", (req, res) => {
-    const { nombre, mensaje } = req.body;
+  // Ruta que devuelve una frase aleatoria
+  .get("/frase", (req, res) => {
+    const frases = [
+      "Hoy es un gran día para aprender algo nuevo.",
+      "La práctica constante mejora cualquier habilidad.",
+      "Los errores también enseñan.",
+      "Paso a paso se resuelven los problemas.",
+      "Cada ejercicio suma experiencia.",
+    ];
 
-    res.json({
-      respuesta: `Hola ${nombre}, recibimos tu mensaje: "${mensaje}"`,
-    });
+    const indiceAleatorio = Math.floor(Math.random() * frases.length); // Genera un índice aleatorio
+    const fraseAleatoria = frases[indiceAleatorio]; // Obtiene la frase correspondiente al índice aleatorio
+
+    res.json({ frase: fraseAleatoria });
   })
   .use((err, req, res, next) => {
     console.error(err.stack);

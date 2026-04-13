@@ -3,25 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contacto con fetch</title>
+    <title>Frases aleatorias</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <h1>Formulario de contacto</h1>
+    <h1>Generador de frases aleatorias</h1>
 
-    <form id="formulario-contacto">
-      <label for="nombre">Nombre:</label>
-      <input type="text" id="nombre" name="nombre" required />
-      <br /><br />
+    <button id="boton-frase">Obtener frase</button>
 
-      <label for="mensaje">Mensaje:</label>
-      <textarea id="mensaje" name="mensaje" required></textarea>
-      <br /><br />
-
-      <button type="submit">Enviar</button>
-    </form>
-
-    <p id="respuesta"></p>
+    <p id="resultado"></p>
 
     <script src="script.js"></script>
   </body>
