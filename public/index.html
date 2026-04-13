@@ -3,16 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Página Principal</title>
-    <link rel="stylesheet" href="/styles.css" />
+    <title>Contacto con fetch</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="container">
-      <h1>Lista de productos</h1>
-      <button id="loadProducts">Cargar productos</button>
-      <div id="productList"></div>
+    <h1>Formulario de contacto</h1>
 
-      <script src="/script.js"></script>
-    </div>
+    <form id="formulario-contacto">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required />
+      <br /><br />
+
+      <label for="mensaje">Mensaje:</label>
+      <textarea id="mensaje" name="mensaje" required></textarea>
+      <br /><br />
+
+      <button type="submit">Enviar</button>
+    </form>
+
+    <p id="respuesta"></p>
+
+    <script src="script.js"></script>
   </body>
 </html>

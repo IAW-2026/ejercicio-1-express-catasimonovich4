@@ -11,13 +11,13 @@ app
   .get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"));
   })
-  .get("/api/products", (req, res) => {
-    const productos = [
-      { id: 1, nombre: "Producto 1", precio: 100 },
-      { id: 2, nombre: "Producto 2", precio: 200 },
-      { id: 3, nombre: "Producto 3", precio: 300 },
-    ];
-    res.json(productos); // Responde con un array de productos en formato JSON
+  // Ruta API para recibir datos del formulario
+  .post("/api/contacto", (req, res) => {
+    const { nombre, mensaje } = req.body;
+
+    res.json({
+      respuesta: `Hola ${nombre}, recibimos tu mensaje: "${mensaje}"`,
+    });
   })
   .use((err, req, res, next) => {
     console.error(err.stack);

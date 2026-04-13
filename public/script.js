@@ -1,45 +1,26 @@
-const button = document.getElementById("loadProducts");
-const productList = document.getElementById("productList");
+const formulario = document.getElementById("formulario-contacto");
+const respuesta = document.getElementById("respuesta");
 
-button.addEventListener("click", () => {
-  fetch("/api/products") // Realiza una solicitud GET a la ruta /api/products
-    .then((response) => response.json()) // Convierte la respuesta a formato JSON
-    .then((products) => {
-      // products es un array de productos recibido del servidor
-      productList.innerHTML = ""; // Limpiar la lista antes de agregar nuevos productos
+formulario.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-      products.forEach((product) => {
-        const productItem = document.createElement("div");
-        productItem.textContent = `${product.nombre} - $${product.precio}`;
-        productList.appendChild(productItem);
-      });
+  const nombre = document.getElementById("nombre").value;
+  const mensaje = document.getElementById("mensaje").value;
+
+  fetch("/api/contacto", {
+    method: "POST", // Especifica que se está realizando una solicitud POST
+    headers: {
+      "Content-Type": "application/json", // Especifica que el cuerpo de la solicitud está en formato JSON
+    },
+    body: JSON.stringify({ nombre, mensaje }), // Convierte los datos del formulario a una cadena JSON para enviarlos al servidor
+  }) //Envia una solicitud POST a la ruta /api/contacto con los datos del formulario en formato JSON.
+    // Luego, maneja la respuesta del servidor y actualiza el contenido del elemento con id "respuesta" con el mensaje recibido o un mensaje de error si ocurre algún problema.
+    .then((res) => res.json())
+    .then((data) => {
+      respuesta.textContent = data.respuesta; // Actualiza el contenido del elemento con id "respuesta" con el mensaje recibido del servidor.
     })
     .catch((error) => {
-      console.error("Error al cargar los productos:", error);
-      productList.textContent = "Error al cargar los productos.";
+      console.error("Error:", error);
+      respuesta.textContent = "Ocurrió un error al enviar el formulario.";
     });
 });
-
-// Si quisieramos que carguen directamente cuando entramos a la pagina, sin necesidad
-// de hacer click en el boton, simplemente llamamos a la funcion que carga los productos
-// function loadProducts() {
-//   fetch("/api/products") // Realiza una solicitud GET a la ruta /api/products
-//     .then((response) => response.json()) // Convierte la respuesta a formato JSON
-//     .then((products) => {
-//       // products es un array de productos recibido del servidor
-//       productList.innerHTML = ""; // Limpiar la lista antes de agregar nuevos productos
-
-//       products.forEach((product) => {
-//         const productItem = document.createElement("div");
-//         productItem.textContent = `${product.nombre} - $${product.precio}`;
-//         productList.appendChild(productItem);
-//       });
-//     })
-//     .catch((error) => {
-//       console.error("Error al cargar los productos:", error);
-//       productList.textContent = "Error al cargar los productos.";
-//     });
-// }
-
-// // Llamamos a la función para cargar los productos al cargar la página
-// loadProducts();
